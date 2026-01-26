@@ -1,0 +1,61 @@
+{
+  "name": "globomantics-ghas-dashboard",
+  "version": "1.0.0",
+  "description": "GHAS demonstration dashboard for GH-500 certification prep - a self-referential security portal that monitors its own dependencies",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "vite",
+    "dev:server": "node --watch src/server/index.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node src/server/index.js",
+    "lint": "eslint src/",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "@octokit/rest": "^20.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+
+    "lodash": "4.17.20",
+    "axios": "0.21.1",
+    "node-fetch": "2.6.1",
+    "minimist": "1.2.5",
+    "tar": "4.4.13",
+    "glob-parent": "5.1.1",
+    "trim-newlines": "3.0.0",
+    "path-parse": "1.0.6"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.17.9",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "lucide-react": "^0.312.0",
+    "postcss": "^8.4.33",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.3",
+    "recharts": "^2.10.4",
+    "tailwindcss": "^3.4.1",
+    "vite": "^5.0.12",
+    "vitest": "^1.2.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/timothywarner-org/globomantics-ghas-dashboard.git"
+  },
+  "author": "Tim Warner",
+  "license": "MIT"
+}

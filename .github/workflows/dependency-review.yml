@@ -1,0 +1,76 @@
+# =============================================================================
+# Dependency Review Action
+# =============================================================================
+# EXAM TIP (Domain 3 - 35%): This is the highest-weighted domain on GH-500!
+#
+# The Dependency Review action runs on every PR and:
+# 1. Compares the dependency manifest (package.json, package-lock.json)
+#    BEFORE and AFTER the PR
+# 2. Identifies any NEW vulnerabilities that would be introduced
+# 3. Blocks the PR if high/critical vulnerabilities are added
+#
+# Key concept: This action ONLY looks at CHANGES, not existing vulnerabilities.
+# Existing vulns are handled by Dependabot alerts/updates.
+# =============================================================================
+
+name: Dependency Review
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+        with:
+          # =================================================================
+          # Severity Threshold
+          # =================================================================
+          # Block PRs that introduce vulnerabilities of this severity or higher
+          # Options: critical, high, medium, low
+          # EXAM TIP: Production repos typically set this to 'high' or 'critical'
+          fail-on-severity: high
+
+          # =================================================================
+          # Vulnerability Allowlist
+          # =================================================================
+          # Use sparingly! Only for false positives or accepted risks
+          # Format: comma-separated GHSA IDs
+          # EXAM TIP: In production, NEVER permanently allow-list vulnerabilities
+          # without documented risk acceptance and a remediation plan
+          allow-ghsas: ''
+
+          # =================================================================
+          # License Compliance
+          # =================================================================
+          # Block dependencies with these licenses
+          # EXAM TIP: Many enterprises block copyleft licenses (GPL, AGPL)
+          # in proprietary codebases to avoid legal issues
+          deny-licenses: GPL-3.0, AGPL-3.0
+
+          # =================================================================
+          # PR Commenting
+          # =================================================================
+          # Options: always, on-failure, never
+          # 'always' provides visibility even on clean PRs
+          comment-summary-in-pr: always
+
+          # =================================================================
+          # Scope Configuration
+          # =================================================================
+          # Which dependency scopes to check
+          # Options: runtime, development, unknown
+          # EXAM TIP: Runtime dependencies are higher risk than dev dependencies
+          # because they ship to production
+          fail-on-scopes: runtime, development

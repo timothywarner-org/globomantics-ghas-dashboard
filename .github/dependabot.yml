@@ -1,0 +1,110 @@
+# =============================================================================
+# Dependabot Configuration
+# =============================================================================
+# EXAM TIP (Domain 3 - 35%): Dependabot has THREE main features:
+#
+# 1. Dependabot Alerts: Notifies you when dependencies have known vulnerabilities
+#    (Requires: GHAS license OR public repo)
+#
+# 2. Dependabot Security Updates: Auto-creates PRs to fix vulnerable dependencies
+#    (Must be enabled in Settings > Code security and analysis)
+#
+# 3. Dependabot Version Updates: Auto-creates PRs to keep dependencies current
+#    (Configured in THIS FILE - .github/dependabot.yml)
+#
+# This file configures VERSION UPDATES. Security updates are enabled separately.
+# =============================================================================
+
+version: 2
+
+updates:
+  # =================================================================
+  # NPM Dependencies
+  # =================================================================
+  - package-ecosystem: "npm"
+    directory: "/"
+
+    # =================================================================
+    # Schedule Configuration
+    # =================================================================
+    # EXAM TIP: Daily security checks are recommended for production apps
+    # Weekly is acceptable for lower-risk internal tools
+    schedule:
+      interval: "daily"
+      time: "09:00"
+      timezone: "America/New_York"
+
+    # =================================================================
+    # PR Limits
+    # =================================================================
+    # Prevents PR flood - Dependabot won't open more than this many PRs
+    # EXAM TIP: Set low initially (5-10), increase as team adapts
+    open-pull-requests-limit: 10
+
+    # =================================================================
+    # Grouped Updates (NEW in Dependabot v2)
+    # =================================================================
+    # EXAM TIP: Grouping reduces PR noise by combining related updates
+    # This is a key feature for enterprise-scale dependency management
+    groups:
+      # Group all minor/patch production dependency updates together
+      production-minor-patch:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Group all minor/patch dev dependency updates together
+      development-minor-patch:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+
+    # =================================================================
+    # Labels
+    # =================================================================
+    # Helps with filtering and automation
+    labels:
+      - "dependencies"
+      - "security"
+      - "automated"
+
+    # =================================================================
+    # Reviewers and Assignees
+    # =================================================================
+    # EXAM TIP: Assign security-focused team members as reviewers
+    # for dependency PRs to catch supply chain risks
+    reviewers:
+      - "timothywarner-org/security-team"
+
+    # =================================================================
+    # Commit Message Format
+    # =================================================================
+    # Customizes how Dependabot formats commit messages
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+    # =================================================================
+    # Ignore Rules (Use Sparingly!)
+    # =================================================================
+    # EXAM TIP: Ignoring updates can leave you vulnerable
+    # Only ignore when there's a documented reason
+    # ignore:
+    #   - dependency-name: "some-package"
+    #     versions: ["4.x", "5.x"]
+
+  # =================================================================
+  # GitHub Actions Updates
+  # =================================================================
+  # EXAM TIP: Outdated Actions can have vulnerabilities too!
+  # Always keep your CI/CD pipeline updated
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "ci/cd"
+      - "dependencies"
+      - "automated"
