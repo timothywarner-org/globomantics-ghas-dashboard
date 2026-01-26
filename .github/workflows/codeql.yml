@@ -54,7 +54,7 @@ jobs:
       # 2. Creates an analysis database
       # 3. Selects queries to run
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
 
@@ -71,7 +71,7 @@ jobs:
       # For JavaScript/TypeScript, autobuild is usually sufficient
       # For compiled languages, you may need custom build steps
       - name: Autobuild
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@v4
 
       # =================================================================
       # Run CodeQL Analysis
@@ -79,7 +79,7 @@ jobs:
       # Executes all selected queries against the database
       # Results are uploaded to GitHub Security tab
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           # Category helps organize results in Security Overview
           category: "/language:${{ matrix.language }}"
