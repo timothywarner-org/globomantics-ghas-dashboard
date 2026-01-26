@@ -27,10 +27,11 @@ app.use(helmet({
   contentSecurityPolicy: config.isDev ? false : undefined,
 }));
 
-// CORS configuration
+// CORS configuration - allow multiple dev ports for port retry scenarios
 app.use(cors({
   origin: config.isDev
-    ? ['http://localhost:5173', 'http://localhost:3000']
+    ? ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175',
+       'http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002']
     : config.clientUrl,
   credentials: true,
 }));
@@ -100,27 +101,52 @@ if (!config.isDev) {
 app.use(errorHandler);
 
 // =============================================================================
-// Server Startup
+// Server Startup with Port Retry Logic
 // =============================================================================
 
-const PORT = config.port || 3001;
+const DEFAULT_PORT = config.port || 3001;
+const MAX_PORT_ATTEMPTS = 10;
 
-app.listen(PORT, () => {
-  console.log('');
-  console.log('╔══════════════════════════════════════════════════════════════╗');
-  console.log('║     GLOBOMANTICS GHAS DASHBOARD                              ║');
-  console.log('║     GitHub Advanced Security Visualization Portal            ║');
-  console.log('╚══════════════════════════════════════════════════════════════╝');
-  console.log('');
-  console.log(`  Server running on:  http://localhost:${PORT}`);
-  console.log(`  Monitoring repo:    ${config.owner}/${config.repo}`);
-  console.log(`  GitHub token:       ${config.githubToken ? '✓ Configured' : '✗ MISSING'}`);
-  console.log(`  Environment:        ${config.isDev ? 'Development' : 'Production'}`);
-  console.log('');
+function startServer(port, attempt = 1) {
+  const server = app.listen(port)
+    .on('listening', () => {
+      console.log('');
+      console.log('╔══════════════════════════════════════════════════════════════╗');
+      console.log('║     GLOBOMANTICS GHAS DASHBOARD                              ║');
+      console.log('║     GitHub Advanced Security Visualization Portal            ║');
+      console.log('╚══════════════════════════════════════════════════════════════╝');
+      console.log('');
+      if (port !== DEFAULT_PORT) {
+        console.log(`  Port ${DEFAULT_PORT} was in use, using ${port} instead.`);
+      }
+      console.log(`  Server running on:  http://localhost:${port}`);
+      console.log(`  Monitoring repo:    ${config.owner}/${config.repo}`);
+      console.log(`  GitHub token:       ${config.githubToken ? '✓ Configured' : '✗ MISSING'}`);
+      console.log(`  Environment:        ${config.isDev ? 'Development' : 'Production'}`);
+      console.log('');
 
-  if (!config.githubToken) {
-    console.log('  ⚠️  WARNING: GITHUB_TOKEN not set. API calls will fail.');
-    console.log('     Copy .env.example to .env and add your token.');
-    console.log('');
-  }
-});
+      if (!config.githubToken) {
+        console.log('  ⚠️  WARNING: GITHUB_TOKEN not set. API calls will fail.');
+        console.log('     Copy .env.example to .env and add your token.');
+        console.log('');
+      }
+    })
+    .on('error', (err) => {
+      if (err.code === 'EADDRINUSE') {
+        if (attempt < MAX_PORT_ATTEMPTS) {
+          const nextPort = port + 1;
+          console.log(`  Port ${port} is in use, trying ${nextPort}...`);
+          server.close();
+          startServer(nextPort, attempt + 1);
+        } else {
+          console.error(`  Failed to find an available port after ${MAX_PORT_ATTEMPTS} attempts.`);
+          process.exit(1);
+        }
+      } else {
+        console.error('  Server error:', err.message);
+        process.exit(1);
+      }
+    });
+}
+
+startServer(DEFAULT_PORT);
