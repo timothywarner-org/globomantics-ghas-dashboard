@@ -2,9 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Open Sans Font */
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/OpenSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/OpenSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/OpenSans-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('/fonts/OpenSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Base styles */
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Open Sans', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -68,7 +101,7 @@ body {
   }
 
   .btn-primary {
-    @apply btn bg-globo-primary text-white hover:bg-globo-secondary focus:ring-globo-primary;
+    @apply btn bg-globo-primary text-white hover:bg-globo-primary-dark focus:ring-globo-primary;
   }
 
   .btn-secondary {
@@ -115,10 +148,26 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: #51B5B1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: #528C81;
+}
+
+/* Globomantics gradient accent utility */
+.globo-gradient-text {
+  background: linear-gradient(to right, #f05a28, #e80a89);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.globo-gradient-border {
+  border-image: linear-gradient(to right, #f05a28, #e80a89) 1;
+}
+
+.globo-gradient-bg {
+  background: linear-gradient(to right, #f05a28, #e80a89);
 }

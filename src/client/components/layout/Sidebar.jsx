@@ -1,7 +1,7 @@
 /**
  * Sidebar Component
  *
- * Left navigation sidebar with main navigation links.
+ * Left navigation sidebar with Globomantics branding and navigation links.
  */
 
 import { NavLink } from 'react-router-dom';
@@ -50,11 +50,11 @@ const externalLinks = [
 
 export function Sidebar() {
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 fixed left-0 top-[73px] bottom-0 overflow-y-auto">
+    <aside className="w-64 bg-globo-dark border-r border-globo-primary/20 fixed left-0 top-[65px] bottom-0 overflow-y-auto">
       <nav className="p-4">
         {/* Main Navigation */}
         <div className="mb-6">
-          <h3 className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+          <h3 className="px-3 text-xs font-semibold text-globo-text-medium uppercase tracking-wider mb-2">
             Navigation
           </h3>
           <ul className="space-y-1">
@@ -66,7 +66,7 @@ export function Sidebar() {
                     `flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${
                       isActive
                         ? 'bg-globo-primary text-white'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        : 'text-globo-accent hover:bg-globo-primary/20'
                     }`
                   }
                 >
@@ -85,7 +85,7 @@ export function Sidebar() {
 
         {/* External Resources */}
         <div className="mb-6">
-          <h3 className="px-3 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">
+          <h3 className="px-3 text-xs font-semibold text-globo-text-medium uppercase tracking-wider mb-2">
             Resources
           </h3>
           <ul className="space-y-1">
@@ -95,7 +95,7 @@ export function Sidebar() {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+                  className="flex items-center gap-3 px-3 py-2 rounded-lg text-globo-accent hover:bg-globo-primary/20 transition-colors"
                 >
                   <item.icon className="w-5 h-5" />
                   <span className="font-medium">{item.label}</span>
@@ -107,32 +107,44 @@ export function Sidebar() {
         </div>
 
         {/* Domain Weights Info */}
-        <div className="px-3 py-4 bg-blue-50 rounded-lg">
-          <h4 className="font-semibold text-blue-800 text-sm mb-2">
+        <div className="px-3 py-4 bg-globo-primary/10 border border-globo-primary/30 rounded-lg">
+          <h4 className="font-semibold text-globo-primary text-sm mb-2">
             GH-500 Domain Weights
           </h4>
-          <ul className="text-xs text-blue-700 space-y-1">
+          <ul className="text-xs text-globo-accent space-y-1">
             <li className="flex justify-between">
               <span>D1: GHAS Features</span>
-              <span className="font-medium">15%</span>
+              <span className="font-medium text-globo-primary">15%</span>
             </li>
             <li className="flex justify-between">
               <span>D2: Secret Scanning</span>
-              <span className="font-medium">15%</span>
+              <span className="font-medium text-globo-primary">15%</span>
             </li>
             <li className="flex justify-between font-bold">
               <span>D3: Dependabot</span>
-              <span>35%</span>
+              <span className="text-globo-primary">35%</span>
             </li>
             <li className="flex justify-between">
               <span>D4: CodeQL</span>
-              <span className="font-medium">25%</span>
+              <span className="font-medium text-globo-primary">25%</span>
             </li>
             <li className="flex justify-between">
               <span>D5: Best Practices</span>
-              <span className="font-medium">10%</span>
+              <span className="font-medium text-globo-primary">10%</span>
             </li>
           </ul>
+        </div>
+
+        {/* Globomantics Branding Footer */}
+        <div className="mt-6 pt-4 border-t border-globo-primary/20">
+          <div className="flex items-center gap-2 px-3">
+            <img
+              src="/globomantics-logo-bug-white.png"
+              alt="Globomantics"
+              className="w-6 h-6 opacity-50"
+            />
+            <span className="text-xs text-globo-text-medium">Globomantics Robotics</span>
+          </div>
         </div>
       </nav>
     </aside>

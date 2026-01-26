@@ -9,10 +9,12 @@ export default {
       colors: {
         // Globomantics Robotics brand colors
         globo: {
-          primary: '#1a365d',
-          secondary: '#2c5282',
-          accent: '#ed8936',
-          light: '#ebf8ff',
+          primary: '#51B5B1',      // Primary teal
+          'primary-dark': '#528C81', // Muted teal for hover states
+          accent: '#BDFEF2',       // Light cyan accent
+          dark: '#212121',         // Dark background
+          'text-dark': '#5E5E5E',  // Text dark
+          'text-medium': '#9C9C9C', // Text medium
         },
         // Severity color mapping (colorblind-friendly)
         severity: {
@@ -23,7 +25,11 @@ export default {
         },
       },
       fontFamily: {
+        sans: ['Open Sans', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+      },
+      backgroundImage: {
+        'globo-gradient': 'linear-gradient(to right, #f05a28, #e80a89)',
       },
     },
   },

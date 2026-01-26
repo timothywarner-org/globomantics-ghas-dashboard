@@ -1,7 +1,7 @@
 /**
  * Layout Component
  *
- * Main application layout with header and sidebar navigation.
+ * Main application layout with Globomantics-branded header and sidebar navigation.
  */
 
 import { Header } from './Header';
@@ -13,7 +13,7 @@ export function Layout({ children }) {
       {/* Header */}
       <Header />
 
-      <div className="flex">
+      <div className="flex pt-[65px]">
         {/* Sidebar */}
         <Sidebar />
 
