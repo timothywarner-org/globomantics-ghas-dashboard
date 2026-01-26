@@ -11,6 +11,7 @@ export default {
         globo: {
           primary: '#51B5B1',      // Primary teal
           'primary-dark': '#528C81', // Muted teal for hover states
+          secondary: '#528C81',     // Secondary color (same as primary-dark for consistency)
           accent: '#BDFEF2',       // Light cyan accent
           dark: '#212121',         // Dark background
           'text-dark': '#5E5E5E',  // Text dark
