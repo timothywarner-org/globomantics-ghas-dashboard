@@ -5,7 +5,7 @@
  */
 
 import { AlertCircle, RefreshCw, ExternalLink } from 'lucide-react';
-import { getErrorMessage } from '../../api/client';
+import { getErrorMessage } from '../../lib/api/client';
 
 export function ErrorState({ error, onRetry, title = 'Error loading data' }) {
   const message = getErrorMessage(error);

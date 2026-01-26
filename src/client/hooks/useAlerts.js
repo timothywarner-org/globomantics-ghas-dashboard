@@ -5,7 +5,7 @@
  */
 
 import { useQuery } from '@tanstack/react-query';
-import { fetchAPI } from '../api/client';
+import { fetchAPI } from '../lib/api/client';
 
 /**
  * Hook to fetch Dependabot alerts
