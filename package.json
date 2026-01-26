@@ -8,7 +8,7 @@
     "predev": "node scripts/kill-ports.js",
     "predev:client": "node scripts/kill-ports.js",
     "predev:server": "node scripts/kill-ports.js",
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev": "node scripts/dev.js",
     "dev:client": "vite",
     "dev:server": "node --watch src/server/index.js",
     "build": "vite build",

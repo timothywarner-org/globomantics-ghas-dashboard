@@ -59,6 +59,7 @@ export function StatCard({
   icon = 'package',
   variant = 'default',
   trend,
+  href,
   onClick,
 }) {
   const Icon = iconMap[icon] || Package;
@@ -66,26 +67,44 @@ export function StatCard({
 
   const TrendIcon = trend === 'up' ? TrendingUp : trend === 'down' ? TrendingDown : null;
 
-  return (
-    <div
-      className={`p-6 rounded-lg border-2 ${styles.card} ${onClick ? 'cursor-pointer hover:shadow-md transition-shadow' : ''}`}
-      onClick={onClick}
-    >
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
-          <p className="text-sm font-medium text-gray-600">{title}</p>
-          <p className={`text-3xl font-bold mt-1 ${styles.value}`}>{value}</p>
-          {subtitle && (
-            <p className="text-sm text-gray-500 mt-1 flex items-center gap-1">
-              {TrendIcon && <TrendIcon className="w-4 h-4" />}
-              {subtitle}
-            </p>
-          )}
-        </div>
-        <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${styles.icon}`}>
-          <Icon className="w-6 h-6" />
-        </div>
+  const cardClasses = `p-6 rounded-lg border-2 ${styles.card} ${
+    href || onClick ? 'cursor-pointer hover:shadow-md transition-shadow' : ''
+  }`;
+
+  const content = (
+    <div className="flex items-start justify-between">
+      <div className="flex-1">
+        <p className="text-sm font-medium text-gray-600">{title}</p>
+        <p className={`text-3xl font-bold mt-1 ${styles.value}`}>{value}</p>
+        {subtitle && (
+          <p className="text-sm text-gray-500 mt-1 flex items-center gap-1">
+            {TrendIcon && <TrendIcon className="w-4 h-4" />}
+            {subtitle}
+          </p>
+        )}
       </div>
+      <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${styles.icon}`}>
+        <Icon className="w-6 h-6" />
+      </div>
+    </div>
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cardClasses}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <div className={cardClasses} onClick={onClick}>
+      {content}
     </div>
   );
 }

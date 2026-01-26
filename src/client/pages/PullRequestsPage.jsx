@@ -16,6 +16,7 @@ import {
   FileCode,
 } from 'lucide-react';
 import { usePullRequests } from '../hooks/usePullRequests';
+import { useRepo } from '../hooks/useRepo';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ErrorState } from '../components/shared/ErrorState';
 import { EmptyState } from '../components/shared/EmptyState';
@@ -73,6 +74,9 @@ export function PullRequestsPage() {
   const [showDependabotOnly, setShowDependabotOnly] = useState(false);
 
   const { data, isLoading, error, refetch } = usePullRequests({ status: statusFilter });
+  const repoQuery = useRepo();
+  const repo = repoQuery.data?.data;
+  const pullsUrl = repo?.htmlUrl ? `${repo.htmlUrl}/pulls` : null;
 
   if (isLoading) {
     return (
@@ -109,6 +113,17 @@ export function PullRequestsPage() {
         <p className="text-gray-600 mt-1">
           Monitor PRs with dependency changes and Dependency Review status
         </p>
+        {pullsUrl && (
+          <a
+            href={pullsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-sm text-globo-primary hover:underline mt-2"
+          >
+            Open pull requests on GitHub
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        )}
       </header>
 
       {/* Summary Stats */}

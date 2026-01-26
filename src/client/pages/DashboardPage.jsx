@@ -7,6 +7,7 @@
 import { useAlerts } from '../hooks/useAlerts';
 import { useDependencies } from '../hooks/useDependencies';
 import { usePullRequests } from '../hooks/usePullRequests';
+import { useRepo } from '../hooks/useRepo';
 import { StatCard } from '../components/dashboard/StatCard';
 import { SeverityChart } from '../components/dashboard/SeverityChart';
 import { RiskScore } from '../components/dashboard/RiskScore';
@@ -14,11 +15,13 @@ import { AlertsTimeline } from '../components/dashboard/AlertsTimeline';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ErrorState } from '../components/shared/ErrorState';
 import { ExamTip } from '../components/shared/ExamTip';
+import { ExternalLink } from 'lucide-react';
 
 export function DashboardPage() {
   const alertsQuery = useAlerts();
   const depsQuery = useDependencies();
   const prsQuery = usePullRequests({ status: 'open' });
+  const repoQuery = useRepo();
 
   const isLoading = alertsQuery.isLoading || depsQuery.isLoading || prsQuery.isLoading;
   const error = alertsQuery.error || depsQuery.error || prsQuery.error;
@@ -52,6 +55,15 @@ export function DashboardPage() {
   const alerts = alertsQuery.data?.data;
   const deps = depsQuery.data?.data;
   const prs = prsQuery.data?.data;
+  const repo = repoQuery.data?.data;
+  const repoUrl = repo?.htmlUrl;
+  const repoName = repo?.fullName || 'Configured repository';
+  const dependabotAlertsUrl = repoUrl ? `${repoUrl}/security/dependabot` : null;
+  const dependencyGraphUrl = repoUrl ? `${repoUrl}/network/dependencies` : null;
+  const pullsUrl = repoUrl ? `${repoUrl}/pulls` : null;
+  const dependabotPullsUrl = repoUrl
+    ? `${repoUrl}/pulls?q=is%3Apr+author%3Aapp%2Fdependabot`
+    : null;
 
   const dependabotPRs = prs?.pullRequests?.filter(pr => pr.isDependabot) || [];
 
@@ -62,9 +74,21 @@ export function DashboardPage() {
         <h1 className="text-2xl font-bold text-gray-900">Security Dashboard</h1>
         <p className="text-gray-600 mt-1">
           Real-time GHAS data for{' '}
-          <code className="font-mono bg-gray-100 px-2 py-0.5 rounded text-sm">
-            timothywarner-org/globomantics-ghas-dashboard
-          </code>
+          {repoUrl ? (
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-mono bg-gray-100 px-2 py-0.5 rounded text-sm text-globo-primary hover:underline"
+            >
+              {repoName}
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          ) : (
+            <code className="font-mono bg-gray-100 px-2 py-0.5 rounded text-sm">
+              {repoName}
+            </code>
+          )}
         </p>
       </header>
 
@@ -90,6 +114,7 @@ export function DashboardPage() {
           value={deps?.total?.toLocaleString() || 0}
           subtitle={`${deps?.direct || 0} direct, ${deps?.transitive || 0} transitive`}
           icon="package"
+          href={dependencyGraphUrl}
         />
         <StatCard
           title="Vulnerable Dependencies"
@@ -97,6 +122,7 @@ export function DashboardPage() {
           subtitle={`${deps?.vulnerableDirect || 0} direct, ${deps?.vulnerableTransitive || 0} transitive`}
           variant={deps?.vulnerable > 0 ? 'warning' : 'success'}
           icon="alert-triangle"
+          href={dependabotAlertsUrl}
         />
         <StatCard
           title="Open Alerts"
@@ -104,6 +130,7 @@ export function DashboardPage() {
           subtitle={`${alerts?.bySeverity?.critical || 0} critical, ${alerts?.bySeverity?.high || 0} high`}
           variant={alerts?.bySeverity?.critical > 0 ? 'danger' : alerts?.total > 0 ? 'warning' : 'success'}
           icon="shield-alert"
+          href={dependabotAlertsUrl}
         />
         <StatCard
           title="Dependabot PRs"
@@ -111,6 +138,7 @@ export function DashboardPage() {
           subtitle="Automated security updates"
           variant="info"
           icon="git-pull-request"
+          href={dependabotPullsUrl || pullsUrl}
         />
       </div>
 

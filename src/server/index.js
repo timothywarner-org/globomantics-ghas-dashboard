@@ -106,6 +106,7 @@ app.use(errorHandler);
 
 const DEFAULT_PORT = config.port || 3001;
 const MAX_PORT_ATTEMPTS = 10;
+let activeServer = null;
 
 function startServer(port, attempt = 1) {
   const server = app.listen(port)
@@ -120,6 +121,7 @@ function startServer(port, attempt = 1) {
         console.log(`  Port ${DEFAULT_PORT} was in use, using ${port} instead.`);
       }
       console.log(`  Server running on:  http://localhost:${port}`);
+      console.log('  Client expected on: http://localhost:5173');
       console.log(`  Monitoring repo:    ${config.owner}/${config.repo}`);
       console.log(`  GitHub token:       ${config.githubToken ? '✓ Configured' : '✗ MISSING'}`);
       console.log(`  Environment:        ${config.isDev ? 'Development' : 'Production'}`);
@@ -147,6 +149,24 @@ function startServer(port, attempt = 1) {
         process.exit(1);
       }
     });
+
+  activeServer = server;
 }
 
 startServer(DEFAULT_PORT);
+
+function shutdown(signal) {
+  if (!activeServer) {
+    process.exit(0);
+    return;
+  }
+
+  console.log('');
+  console.log(`  Shutting down (${signal})...`);
+  activeServer.close(() => {
+    process.exit(0);
+  });
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));

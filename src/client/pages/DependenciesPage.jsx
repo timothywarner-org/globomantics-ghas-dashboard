@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { Package, ExternalLink, Filter, AlertTriangle } from 'lucide-react';
 import { useDependencies } from '../hooks/useDependencies';
+import { useRepo } from '../hooks/useRepo';
 import { LoadingSpinner } from '../components/shared/LoadingSpinner';
 import { ErrorState } from '../components/shared/ErrorState';
 import { EmptyState } from '../components/shared/EmptyState';
@@ -18,6 +19,11 @@ export function DependenciesPage() {
   const [showVulnerableOnly, setShowVulnerableOnly] = useState(false);
 
   const { data, isLoading, error, refetch } = useDependencies({ type: typeFilter });
+  const repoQuery = useRepo();
+  const repo = repoQuery.data?.data;
+  const repoUrl = repo?.htmlUrl;
+  const dependencyGraphUrl = repoUrl ? `${repoUrl}/network/dependencies` : null;
+  const dependabotAlertsUrl = repoUrl ? `${repoUrl}/security/dependabot` : null;
 
   if (isLoading) {
     return (
@@ -54,6 +60,30 @@ export function DependenciesPage() {
         <p className="text-gray-600 mt-1">
           Analyze direct and transitive dependencies with vulnerability correlation
         </p>
+        <div className="flex flex-wrap items-center gap-3 mt-2 text-sm">
+          {dependencyGraphUrl && (
+            <a
+              href={dependencyGraphUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-globo-primary hover:underline"
+            >
+              View dependency graph
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+          {dependabotAlertsUrl && (
+            <a
+              href={dependabotAlertsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-globo-primary hover:underline"
+            >
+              View Dependabot alerts
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+        </div>
       </header>
 
       {/* Summary Stats */}
